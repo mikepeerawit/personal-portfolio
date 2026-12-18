@@ -27,3 +27,24 @@
     -moz-osx-font-smoothing: grayscale;
   }
 }
+
+/* A rendered Post body. Markdown arrives as plain HTML elements with no
+   classes, so they are styled here, in the site's own colours, rather than by
+   a typography plugin for one page. */
+@layer components {
+  .post-body { line-height: 1.75; color: hsl(var(--foreground) / 0.9); }
+  .post-body > * + * { margin-top: 1.25rem; }
+  .post-body h2 { margin-top: 2.5rem; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.025em; color: hsl(var(--foreground)); }
+  .post-body h3 { margin-top: 2rem; font-size: 1.125rem; font-weight: 500; color: hsl(var(--foreground)); }
+  .post-body a { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: hsl(var(--muted-foreground) / 0.5); transition: text-decoration-color 0.3s; }
+  .post-body a:hover { text-decoration-color: hsl(var(--foreground)); }
+  .post-body ul { list-style: disc; padding-left: 1.5rem; }
+  .post-body ol { list-style: decimal; padding-left: 1.5rem; }
+  .post-body li + li { margin-top: 0.25rem; }
+  .post-body blockquote { border-left: 2px solid hsl(var(--border)); padding-left: 1rem; color: hsl(var(--muted-foreground)); }
+  .post-body code { border-radius: 0.25rem; background: hsl(var(--muted)); padding: 0.125rem 0.375rem; font-size: 0.875em; }
+  .post-body pre { overflow-x: auto; border: 1px solid hsl(var(--border)); border-radius: var(--radius); background: hsl(var(--muted) / 0.5); padding: 1rem; font-size: 0.875rem; line-height: 1.5rem; }
+  .post-body pre code { background: transparent; padding: 0; font-size: inherit; }
+  .post-body hr { margin: 2.5rem 0; }
+  .post-body img { border-radius: var(--radius); }
+}

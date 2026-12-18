@@ -196,3 +196,18 @@ its own heading, anchor, or scroll offset.
 Related: [ADR-0003](docs/adr/0003-one-timeline-section-for-experience-and-education.md),
 [ADR-0004](docs/adr/0004-the-page-outline-owns-section-headings.md),
 [ADR-0006](docs/adr/0006-one-component-owns-a-sections-frame.md).
+
+### Post
+
+One blog entry: a Markdown file in `content/blog/<slug>.md` with a **title**,
+a **date**, a **summary**, optional **tags**, and a **draft** flag. The file's
+name is its **slug** and its URL, `/blog/<slug>`. A file is only a Post once
+`lib/post.ts` has parsed it and found it valid; an invalid one fails the build.
+
+A Post is either **published** or a **Draft**. A Draft is visible only on a
+Vercel preview deployment and the local dev server — never in production, and
+never in the sitemap anywhere. Publishing is setting `draft: false` and
+promoting that change to `main`. How to write one is in
+[docs/blog.md](docs/blog.md).
+
+Related: [ADR-0010](docs/adr/0010-blog-posts-are-markdown-files-and-drafts-are-decided-at-build.md).

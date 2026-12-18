@@ -1,6 +1,7 @@
 # ADR-0009: The site's identity is one module, and the site describes itself with it
 
-- **Status:** Accepted
+- **Status:** Accepted; the one-URL sitemap decision is amended by
+  [ADR-0010](0010-blog-posts-are-markdown-files-and-drafts-are-decided-at-build.md)
 - **Date:** 2026-08-24
 
 ## Context
