@@ -77,6 +77,10 @@ request; direct pushes, force pushes, and deletion are blocked.
 open pull requests against `dev`. Promoting to production is a `dev` → `main`
 pull request.
 
+Exception: a blog post pull request that only adds or edits
+`content/blog/*.md` branches from `main` and targets `main` — see
+[docs/blog.md](docs/blog.md).
+
 ## Documentation
 
 | Where | What |

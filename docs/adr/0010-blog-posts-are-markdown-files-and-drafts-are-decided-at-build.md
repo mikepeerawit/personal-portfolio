@@ -59,3 +59,10 @@ Supporting decisions:
   `preview` and review drafts with `npm run dev` instead.
 - Publishing is a one-line change, `draft: false`, that reaches production only
   through the normal `dev` → `main` promotion.
+
+## Note (2026-12-18)
+
+The publishing workflow has since changed: a Post now reaches production
+through a single pull request from a `blog/<slug>` branch straight into
+`main`, not through the `dev` → `main` promotion. Site code still goes through
+`dev`. See [docs/blog.md](../blog.md).
