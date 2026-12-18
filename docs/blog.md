@@ -27,7 +27,7 @@ title: "What I learned about caching"
 date: 2026-12-18
 summary: "One or two sentences shown on the blog index and in search results."
 tags: [nextjs, caching]
-draft: true
+draft: false
 ---
 
 The post body, in Markdown.
@@ -49,10 +49,12 @@ naming the file and the field, so a broken post can't ship silently.
 
 ## Drafts
 
-**A new post is always written with `draft: true`.** The automated process must
-never write `draft: false`.
+**A post meant to be published when its pull request is merged is written with
+`draft: false`.** That is the normal case for a new post (see
+[Publishing a post](#publishing-a-post)).
 
-A draft:
+`draft: true` is still supported, for the rare case where you intentionally
+want a hidden post merged onto `main`. A draft:
 
 - is not listed on `/blog` in production,
 - has no page in a production build — its URL is a 404,
@@ -60,8 +62,7 @@ A draft:
   is a 404 too,
 - is never in `sitemap.xml` or the RSS feed, in any environment.
 
-Drafts **are** shown, marked "Draft — not published", in two places so they can
-be reviewed:
+Drafts **are** shown, marked "Draft — not published", in two places:
 
 - **Vercel preview deployments** — the deployment a pull request (or a push to
   `dev`) gets. Open the preview link from the pull request and go to `/blog`.
@@ -72,20 +73,34 @@ This is decided at build time from Vercel's `VERCEL_ENV` variable
 when running `next dev`. Production (`VERCEL_ENV=production`), a local
 `npm run build`, and any unknown environment hide them.
 
-## Publishing a draft
+So a post with `draft: true` in a pull request into `main` is **not** published
+by merging it: it stays hidden in production until a change setting
+`draft: false` reaches `main`.
 
-1. Open a pull request into `dev` that adds the post with `draft: true`.
-2. Review it on the pull request's Vercel preview deployment, and edit as
-   needed.
-3. When it's ready, change `draft: true` to `draft: false` in the same pull
-   request (update `date` to the publish date if you want), and merge it into
-   `dev`.
-4. The post goes live when `dev` is promoted to `main` by the usual `dev` →
-   `main` pull request; Vercel's production deployment then lists it on
-   `/blog`, serves `/blog/<slug>`, and adds it to the sitemap.
+## Publishing a post
 
-Unpublishing is the reverse: set `draft: true` (or delete the file) and
-promote to `main`.
+Site code still goes through `dev` → `main`. Blog posts skip `dev`: one post,
+one pull request, straight into `main`. Every pull request gets its own Vercel
+preview deployment, so that preview is where the post is reviewed; going
+through `dev` adds nothing.
+
+1. Create a branch `blog/<slug>` from `main`.
+2. Add `content/blog/<slug>.md` with `draft: false`.
+3. Open **one** pull request from that branch into `main`.
+4. Review the post on the pull request's automatic Vercel preview deployment,
+   at `https://<preview>/blog/<slug>`. Push any requested edits to the same
+   branch; the preview rebuilds.
+5. Publishing is merging that pull request into `main` (or Mike telling
+   Grok Bot "publish", and it merges the pull request). Vercel's production
+   deployment then lists the post on `/blog`, serves `/blog/<slug>`, and adds
+   it to the sitemap and RSS feed.
+
+A post-only pull request changes only files in `content/blog/` (and, if
+needed, docs about the blog). Anything that touches code goes through `dev` as
+usual.
+
+Unpublishing is a pull request into `main` that sets `draft: true` or deletes
+the file.
 
 ## What the blog generates for each post
 

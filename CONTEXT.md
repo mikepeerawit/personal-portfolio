@@ -206,8 +206,8 @@ name is its **slug** and its URL, `/blog/<slug>`. A file is only a Post once
 
 A Post is either **published** or a **Draft**. A Draft is visible only on a
 Vercel preview deployment and the local dev server — never in production, and
-never in the sitemap anywhere. Publishing is setting `draft: false` and
-promoting that change to `main`. How to write one is in
+never in the sitemap anywhere. Publishing is merging the Post's single pull
+request, with `draft: false`, into `main`. How to write one is in
 [docs/blog.md](docs/blog.md).
 
 Related: [ADR-0010](docs/adr/0010-blog-posts-are-markdown-files-and-drafts-are-decided-at-build.md).
