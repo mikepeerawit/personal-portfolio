@@ -3,7 +3,7 @@ title: "Turning a Mac Studio into an always-on AI agent machine"
 date: 2026-12-18
 summary: "How I set up a headless Mac Studio to run AI agents 24/7, and why a sharp remote desktop on a 5K Studio Display took one more swap than I expected."
 tags: [ai-agents, macos, remote-desktop, homelab]
-draft: true
+draft: false
 ---
 
 I've been using AI agents for more and more of my work. At some point it
