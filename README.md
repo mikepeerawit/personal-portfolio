@@ -52,6 +52,10 @@ there by hand: `lib/page-outline.ts` is the single list of what the page
 contains, and the navigation, the anchors, and the visible headings all read
 from it. Renaming a section in one place renames it everywhere.
 
+The blog lives at `/blog`: one Markdown file per post in `content/blog/`.
+Drafts show only on Vercel preview deployments and the dev server, never in
+production. How to write and publish a post is in [docs/blog.md](docs/blog.md).
+
 The contact form is the only part of the site with a server behind it. A
 submission is validated by the same module in the browser and on the server
 (`lib/contact-message.ts`), has to carry a passed Cloudflare Turnstile
