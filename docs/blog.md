@@ -56,10 +56,9 @@ A draft:
 
 - is not listed on `/blog` in production,
 - has no page in a production build — its URL is a 404,
-- is never in `sitemap.xml`, in any environment.
-
-(There is no RSS feed. If one is added, it must use `getPublishedPosts` from
-`lib/posts.ts`, as the sitemap does.)
+- has no share card in a production build — `/blog/<slug>/opengraph-image`
+  is a 404 too,
+- is never in `sitemap.xml` or the RSS feed, in any environment.
 
 Drafts **are** shown, marked "Draft — not published", in two places so they can
 be reviewed:
@@ -87,3 +86,26 @@ when running `next dev`. Production (`VERCEL_ENV=production`), a local
 
 Unpublishing is the reverse: set `draft: true` (or delete the file) and
 promote to `main`.
+
+## What the blog generates for each post
+
+All of this is built from the frontmatter and body at build time; there is
+nothing to fill in by hand.
+
+- **RSS feed** at `/blog/rss.xml` (`app/blog/rss.xml/route.ts`, built by
+  `lib/rss.ts`). RSS 2.0 with absolute `https://mikepeerawit.com` URLs, one
+  item per published Post with its title, summary, date and tags. It reads
+  `getPublishedPosts`, like the sitemap, so a Draft is never in it — not even
+  on a preview deployment. Every page advertises it with
+  `<link rel="alternate" type="application/rss+xml">`, and `/blog` links to it.
+- **Share card** (`app/blog/[slug]/opengraph-image.tsx`): a 1200×630 image
+  with the title, date, reading time, summary and up to three tags, in the
+  same style as the site's own card. Used for Open Graph and Twitter.
+- **Reading time**: "X min read", from the body's word count at ~200 words a
+  minute, rounded up, at least 1 (`readingMinutes` in `lib/post.ts`). Shown on
+  the index and on the post page.
+- **Tag filtering** on `/blog`: a pill for each tag used by any visible Post,
+  plus "All". Choosing one filters the list in the browser and sets `?tag=`
+  in the URL, so a filtered view can be shared. No pills are shown when no
+  Post has tags. Tags match exactly, so keep their spelling consistent
+  (lowercase, hyphenated, e.g. `ai-agents`).

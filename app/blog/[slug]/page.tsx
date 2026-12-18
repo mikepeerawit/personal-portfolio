@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Header from "@/components/sections/header";
 import PostMeta from "@/components/blog/post-meta";
 import { getVisiblePost, getVisiblePosts, renderPostBody } from "@/lib/posts";
+import { feedAlternate } from "@/lib/rss";
 import { siteIdentity } from "@/lib/site-identity";
 
 // Only the slugs generated below exist. In a production build Drafts are not
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description: post.summary,
-    alternates: { canonical: url },
+    alternates: { canonical: url, types: feedAlternate(siteIdentity.name) },
     authors: [{ name: siteIdentity.name, url: siteIdentity.url }],
     keywords: post.tags.length > 0 ? post.tags : undefined,
     openGraph: {
@@ -37,7 +38,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       authors: [siteIdentity.name],
       tags: post.tags,
     },
-    twitter: { title, description: post.summary },
+    // The image is `opengraph-image.tsx` beside this file; the Twitter card
+    // falls back to it, as the site's own card does.
+    twitter: { card: "summary_large_image", title, description: post.summary },
     // A Draft is only ever rendered on a preview deployment or the dev server;
     // even there it should not be indexed.
     ...(post.draft && { robots: { index: false, follow: false } }),
