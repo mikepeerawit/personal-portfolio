@@ -3,7 +3,10 @@ import {
   draftsVisible,
   InvalidPostError,
   parsePost,
+  formatReadingTime,
   publishedPosts,
+  readingMinutes,
+  toPostSummary,
   visiblePosts,
   type Post,
 } from "@/lib/post";
@@ -30,6 +33,7 @@ describe("parsePost", () => {
       summary: "A summary.",
       tags: ["next", "testing"],
       draft: true,
+      readingMinutes: 1,
       body: "Hello.\n",
     });
   });
@@ -103,6 +107,7 @@ const post = (slug: string, date: string, draft: boolean): Post => ({
   summary: "s",
   tags: [],
   draft,
+  readingMinutes: 1,
   body: "b",
 });
 
@@ -128,5 +133,45 @@ describe("visiblePosts and publishedPosts", () => {
 
   it("publishedPosts never includes drafts", () => {
     expect(publishedPosts(posts).some((p) => p.draft)).toBe(false);
+  });
+});
+
+describe("readingMinutes", () => {
+  const words = (n: number) => Array.from({ length: n }, () => "word").join(" ");
+
+  it("is at least one minute, even for a tiny or empty body", () => {
+    expect(readingMinutes("")).toBe(1);
+    expect(readingMinutes("Hello.")).toBe(1);
+  });
+
+  it("reads about 200 words a minute, rounding up", () => {
+    expect(readingMinutes(words(200))).toBe(1);
+    expect(readingMinutes(words(201))).toBe(2);
+    expect(readingMinutes(words(1000))).toBe(5);
+  });
+
+  it("does not count Markdown punctuation as words", () => {
+    const markup = Array.from({ length: 300 }, () => "## - --- > ```").join("\n");
+    expect(readingMinutes(`${markup}\n${words(200)}`)).toBe(1);
+  });
+
+  it("is set when a file is parsed", () => {
+    const post = parsePost(
+      "long",
+      file("title: T\ndate: 2026-01-02\nsummary: S\ndraft: false", words(450)),
+    );
+    expect(post.readingMinutes).toBe(3);
+  });
+
+  it("formats as 'X min read'", () => {
+    expect(formatReadingTime(4)).toBe("4 min read");
+  });
+});
+
+describe("toPostSummary", () => {
+  it("drops the body and keeps everything else", () => {
+    const summary = toPostSummary(post("a", "2026-01-01", false));
+    expect(summary).not.toHaveProperty("body");
+    expect(summary).toMatchObject({ slug: "a", readingMinutes: 1 });
   });
 });

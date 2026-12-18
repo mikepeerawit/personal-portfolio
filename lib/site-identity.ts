@@ -86,3 +86,8 @@ export const personSchema = {
   // than complete.
   sameAs: ["https://github.com/mikepeerawit"],
 } as const;
+
+// What the blog calls itself: the index page's title and description, and the
+// RSS feed's channel. One copy, so a feed reader and the page agree.
+export const blogTitle = `Blog — ${siteIdentity.name}`;
+export const blogDescription = `Notes by ${siteIdentity.name} on things learned while working, and other things worth writing down.`;

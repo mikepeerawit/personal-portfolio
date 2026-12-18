@@ -1,6 +1,7 @@
 import "@/app/globals.css";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { feedAlternate } from "@/lib/rss";
 import {
   personSchema,
   siteIdentity,
@@ -20,7 +21,9 @@ export const metadata: Metadata = {
 
   // One page, one canonical URL. Says so explicitly rather than leaving a
   // crawler to decide whether the address it arrived at is the real one.
-  alternates: { canonical: "/" },
+  // The blog's RSS feed is advertised from every page, so a feed reader
+  // pointed at the home page finds it too.
+  alternates: { canonical: "/", types: feedAlternate(siteIdentity.name) },
 
   authors: [{ name: siteIdentity.name, url: siteIdentity.url }],
   creator: siteIdentity.name,

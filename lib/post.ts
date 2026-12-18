@@ -18,9 +18,45 @@ export type Post = {
   summary: string;
   tags: string[];
   draft: boolean;
+  // Whole minutes, at least 1. Derived from the body when the file is parsed,
+  // so every surface that shows it agrees.
+  readingMinutes: number;
   // The Markdown body, frontmatter removed.
   body: string;
 };
+
+// A Post as the index lists it: everything but the body, which is the only
+// large field and which a list never shows.
+export type PostSummary = Omit<Post, "body">;
+
+export function toPostSummary(post: Post): PostSummary {
+  return {
+    slug: post.slug,
+    title: post.title,
+    date: post.date,
+    summary: post.summary,
+    tags: post.tags,
+    draft: post.draft,
+    readingMinutes: post.readingMinutes,
+  };
+}
+
+const WORDS_PER_MINUTE = 200;
+
+// Minutes to read a Markdown body at ~200 words a minute, rounded up, never
+// less than 1. A "word" is a whitespace-separated run containing a letter or
+// digit, so Markdown punctuation on its own (`##`, `-`, `---`, fences) is not
+// counted while words inside code blocks are — a reader still reads those.
+export function readingMinutes(markdown: string): number {
+  const words = markdown
+    .split(/\s+/)
+    .filter((token) => /[\p{L}\p{N}]/u.test(token)).length;
+  return Math.max(1, Math.ceil(words / WORDS_PER_MINUTE));
+}
+
+export function formatReadingTime(minutes: number): string {
+  return `${minutes} min read`;
+}
 
 // A slug is the filename without `.md`, and it becomes the URL. Restricted so
 // the URL never needs escaping and a stray file cannot become a strange route.
@@ -91,6 +127,7 @@ export function parsePost(slug: string, raw: string): Post {
     summary: requireText(slug, data, "summary"),
     tags: tags.map((tag: string) => tag.trim()),
     draft: data.draft,
+    readingMinutes: readingMinutes(content),
     body: content,
   };
 }
