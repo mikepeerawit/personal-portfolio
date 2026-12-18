@@ -1,7 +1,6 @@
 // A Post: one Markdown file in `content/blog/`, its frontmatter parsed and
-// checked. Like a Contact Message, a file is only a Post once it has been
-// parsed and found valid — and an invalid one fails the build rather than
-// shipping quietly, the rule ADR-0001 set for configuration.
+// checked. A file is only a Post once it has been parsed and found valid — and
+// an invalid one fails the build rather than shipping quietly.
 //
 // This module is pure: it reads no files and no environment, so the rules for
 // what a Post is and who may see a Draft are tested without either. Reading the
@@ -15,6 +14,10 @@ export type Post = {
   // ISO calendar date, `YYYY-MM-DD`. Kept as a string so sorting is a string
   // comparison and no time zone can move a post to the day before.
   date: string;
+  // Position among Posts that share a `date`: higher is newer. Optional in the
+  // frontmatter and 0 when absent, so it only needs writing on the rare day
+  // two Posts are dated the same and the fallback order (below) is wrong.
+  order: number;
   summary: string;
   tags: string[];
   draft: boolean;
@@ -34,6 +37,7 @@ export function toPostSummary(post: Post): PostSummary {
     slug: post.slug,
     title: post.title,
     date: post.date,
+    order: post.order,
     summary: post.summary,
     tags: post.tags,
     draft: post.draft,
@@ -116,6 +120,11 @@ export function parsePost(slug: string, raw: string): Post {
     throw new InvalidPostError(slug, "`tags` must be a list of text");
   }
 
+  const order = data.order ?? 0;
+  if (!Number.isInteger(order)) {
+    throw new InvalidPostError(slug, "`order` must be a whole number");
+  }
+
   if (content.trim() === "") {
     throw new InvalidPostError(slug, "the post has no body");
   }
@@ -124,6 +133,7 @@ export function parsePost(slug: string, raw: string): Post {
     slug,
     title: requireText(slug, data, "title"),
     date: readDate(slug, data.date),
+    order,
     summary: requireText(slug, data, "summary"),
     tags: tags.map((tag: string) => tag.trim()),
     draft: data.draft,
@@ -147,16 +157,37 @@ export function draftsVisible(env: {
   return env.VERCEL_ENV === "preview" || env.NODE_ENV === "development";
 }
 
-// The Posts a build shows, newest first. Ties break on slug so the order is
-// stable between builds.
+// Newest first. A date is a calendar day, so two Posts can share one; among
+// those, a higher `order` is newer. When neither sets `order`, the slug decides
+// in reverse alphabetical order. That fallback is arbitrary, not a claim about
+// which was written first — nothing in a file says that reliably (a checkout
+// resets file times, and a build does not have git history) — but it is
+// stable between builds, and on the day it is wrong, `order` fixes it.
+export function compareNewestFirst(
+  a: Pick<Post, "date" | "order" | "slug">,
+  b: Pick<Post, "date" | "order" | "slug">,
+): number {
+  if (a.date !== b.date) return b.date.localeCompare(a.date);
+  if (a.order !== b.order) return b.order - a.order;
+  return b.slug.localeCompare(a.slug);
+}
+
+// The Posts a build shows, newest first.
 export function visiblePosts(posts: readonly Post[], showDrafts: boolean) {
   return posts
     .filter((post) => showDrafts || !post.draft)
-    .sort((a, b) =>
-      a.date === b.date
-        ? a.slug.localeCompare(b.slug)
-        : b.date.localeCompare(a.date),
-    );
+    .sort(compareNewestFirst);
+}
+
+// The Posts either side of one in the visible list: `newer` is the next one
+// up, `older` the next one down. Either is absent at the ends.
+export function adjacentPosts<T extends Pick<Post, "slug">>(
+  posts: readonly T[],
+  slug: string,
+): { newer?: T; older?: T } {
+  const index = posts.findIndex((post) => post.slug === slug);
+  if (index === -1) return {};
+  return { newer: posts[index - 1], older: posts[index + 1] };
 }
 
 // Published Posts only, whatever the environment. The sitemap uses this: a

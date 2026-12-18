@@ -6,6 +6,7 @@
 // a rename cannot leave the visible title behind.
 
 export type SectionId =
+  | "writing"
   | "about"
   | "experience"
   | "projects"
@@ -17,26 +18,38 @@ export type OutlineSection = {
   label: string;
   heading: string;
   href: `#${SectionId}`;
+  // Whether the header's nav links to it. Recent Writing is the one section
+  // that is left out: the nav's Blog link already leads to every post, and a
+  // second link to a preview of three of them would be noise.
+  inNav: boolean;
 };
 
 // The only place the order, the labels and the headings are written down. A
-// heading is optional here and defaults to the label, because for four of the
-// five sections they are the same word — spelling both out would bury the one
-// section that genuinely diverges under four redundant repetitions.
-const ORDER: readonly { id: SectionId; label: string; heading?: string }[] = [
+// heading is optional here and defaults to the label, because for most
+// sections they are the same word — spelling both out would bury the sections
+// that genuinely diverge under redundant repetitions. `inNav` defaults to true
+// for the same reason.
+const ORDER: readonly {
+  id: SectionId;
+  label: string;
+  heading?: string;
+  inNav?: boolean;
+}[] = [
+  { id: "writing", label: "Writing", heading: "Recent Writing", inNav: false },
   { id: "about", label: "About" },
   { id: "experience", label: "Experience", heading: "Work Experience" },
-  { id: "projects", label: "Projects" },
+  { id: "projects", label: "Projects", heading: "What I'm Building" },
   { id: "education", label: "Education" },
   { id: "contact", label: "Contact" },
 ];
 
 export const pageOutline: readonly OutlineSection[] = ORDER.map(
-  ({ id, label, heading }) => ({
+  ({ id, label, heading, inNav }) => ({
     id,
     label,
     heading: heading ?? label,
     href: `#${id}`,
+    inNav: inNav ?? true,
   }),
 );
 

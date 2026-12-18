@@ -1,6 +1,8 @@
 # ADR-0002: One Page Outline owns section ids, hrefs, and nav labels
 
-- **Status:** Accepted
+- **Status:** Accepted; amended by
+  [ADR-0012](0012-a-personal-site-not-a-job-application.md) (a Recent Writing
+  section, and `inNav` for sections the nav leaves out)
 - **Date:** 2026-08-10
 
 ## Context

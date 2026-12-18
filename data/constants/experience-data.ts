@@ -1,5 +1,22 @@
 import { TimelineItem } from "../types";
 
+// What Mike works on now. No dates or titles: none are on record, and the
+// site does not invent them.
+export const businesses: TimelineItem[] = [
+  {
+    title: "Taihue International Medical Co., Ltd.",
+    subtitle: "Industrial & medical trading",
+    description:
+      "An industrial and medical supplies trading business in Thailand. I run day-to-day operations, procurement, and client accounts.",
+  },
+  {
+    title: "SET Industries",
+    subtitle: "Family business",
+    description: "A family industrial business in Thailand.",
+  },
+];
+
+// Engineering background: the software roles before the businesses.
 export const experiences: TimelineItem[] = [
   {
     title: "Full Stack Developer",

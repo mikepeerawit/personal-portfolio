@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  adjacentPosts,
   draftsVisible,
   InvalidPostError,
   parsePost,
@@ -30,6 +31,7 @@ describe("parsePost", () => {
       slug: "a-title",
       title: "A title",
       date: "2026-12-18",
+      order: 0,
       summary: "A summary.",
       tags: ["next", "testing"],
       draft: true,
@@ -55,6 +57,8 @@ describe("parsePost", () => {
     ["missing summary", "title: T\ndate: 2026-01-02\ndraft: true"],
     ["missing date", "title: T\nsummary: S\ndraft: true"],
     ["bad date", "title: T\ndate: 18/12/2026\nsummary: S\ndraft: true"],
+    ["order not a whole number", "title: T\ndate: 2026-01-02\nsummary: S\norder: 1.5\ndraft: true"],
+    ["order as text", 'title: T\ndate: 2026-01-02\nsummary: S\norder: "2"\ndraft: true'],
     ["tags not a list", "title: T\ndate: 2026-01-02\nsummary: S\ntags: x\ndraft: true"],
   ])("refuses %s", (_, frontmatter) => {
     expect(() => parsePost("x", file(frontmatter))).toThrow(InvalidPostError);
@@ -100,15 +104,22 @@ describe("draftsVisible", () => {
   });
 });
 
-const post = (slug: string, date: string, draft: boolean): Post => ({
+const post = (slug: string, date: string, draft: boolean, order = 0): Post => ({
   slug,
   title: slug,
   date,
+  order,
   summary: "s",
   tags: [],
   draft,
   readingMinutes: 1,
   body: "b",
+});
+
+it("reads an optional order", () => {
+  expect(
+    parsePost("x", file("title: T\ndate: 2026-01-02\nsummary: S\norder: 2\ndraft: false")).order,
+  ).toBe(2);
 });
 
 describe("visiblePosts and publishedPosts", () => {
@@ -119,11 +130,44 @@ describe("visiblePosts and publishedPosts", () => {
     post("new-a", "2026-06-01", false),
   ];
 
-  it("lists published posts newest first, ties by slug", () => {
+  it("lists published posts newest first, same-day ties by reverse slug", () => {
     expect(visiblePosts(posts, false).map((p) => p.slug)).toEqual([
-      "new-a",
       "new-b",
+      "new-a",
       "old",
+    ]);
+  });
+
+  it("puts a same-day travel post above the Mac Studio post with no order set", () => {
+    const sameDay = [
+      post("mac-studio-always-on-ai-agent-machine", "2026-12-18", false),
+      post("traveling-a-week-without-a-laptop", "2026-12-18", false),
+    ];
+    expect(visiblePosts(sameDay, false).map((p) => p.slug)).toEqual([
+      "traveling-a-week-without-a-laptop",
+      "mac-studio-always-on-ai-agent-machine",
+    ]);
+  });
+
+  it("lets a higher order win a same-day tie, whatever the slugs", () => {
+    const sameDay = [
+      post("zebra", "2026-12-18", false),
+      post("apple", "2026-12-18", false, 1),
+    ];
+    expect(visiblePosts(sameDay, false).map((p) => p.slug)).toEqual([
+      "apple",
+      "zebra",
+    ]);
+  });
+
+  it("never lets order outrank a newer date", () => {
+    const mixed = [
+      post("older", "2026-01-01", false, 99),
+      post("newer", "2026-01-02", false),
+    ];
+    expect(visiblePosts(mixed, false).map((p) => p.slug)).toEqual([
+      "newer",
+      "older",
     ]);
   });
 
@@ -133,6 +177,25 @@ describe("visiblePosts and publishedPosts", () => {
 
   it("publishedPosts never includes drafts", () => {
     expect(publishedPosts(posts).some((p) => p.draft)).toBe(false);
+  });
+});
+
+describe("adjacentPosts", () => {
+  const list = [post("c", "2026-03-01", false), post("b", "2026-02-01", false), post("a", "2026-01-01", false)];
+
+  it("finds the newer and older neighbours", () => {
+    const { newer, older } = adjacentPosts(list, "b");
+    expect(newer?.slug).toBe("c");
+    expect(older?.slug).toBe("a");
+  });
+
+  it("has no newer post at the top and no older one at the bottom", () => {
+    expect(adjacentPosts(list, "c").newer).toBeUndefined();
+    expect(adjacentPosts(list, "a").older).toBeUndefined();
+  });
+
+  it("returns nothing for an unknown slug", () => {
+    expect(adjacentPosts(list, "zzz")).toEqual({});
   });
 });
 

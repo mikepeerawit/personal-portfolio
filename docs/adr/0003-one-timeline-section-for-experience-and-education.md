@@ -1,7 +1,9 @@
 # ADR-0003: One Timeline Section renders both experience and education
 
 - **Status:** Accepted; the heading decision below is superseded by
-  [ADR-0004](0004-the-page-outline-owns-section-headings.md)
+  [ADR-0004](0004-the-page-outline-owns-section-headings.md); grouped items
+  and optional dates are added by
+  [ADR-0012](0012-a-personal-site-not-a-job-application.md)
 - **Date:** 2026-08-10
 
 ## Context

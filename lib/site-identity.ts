@@ -16,9 +16,11 @@ export const siteIdentity = {
   name: "Peerawit Chariyawongsiri",
 
   // What the hero calls the role, so this is what every other surface calls it
-  // too. Title case rather than the "full-stack developer" the About prose
-  // uses: this one is a title, not a sentence.
-  role: "Full Stack Developer",
+  // too. Deliberately not a job title: the site is a personal one — for people
+  // who want to follow along and for opportunities that find their way here —
+  // rather than a job application, so it says what Mike does, not what he is
+  // hired as. Sentence case, because it reads as a phrase under the name.
+  role: "Builder, operator and writer",
 
   city,
   country,
@@ -39,15 +41,29 @@ export const siteIdentity = {
   // the title already carries. Kept under ~155 characters, past which Google
   // truncates it mid-word.
   description:
-    "Full-stack developer in Bangkok, Thailand, building thoughtful, well-crafted web products. Work experience, projects, and a way to get in touch.",
+    "Builder, operator and writer in Bangkok, Thailand. Running a trading business, building side projects, and writing about what I learn along the way.",
 
-  // The one address the site gives out. Three surfaces name it and they must
-  // not drift apart: the hero's Contact button, and the two messages the
-  // contact form shows a visitor the Challenge refused or could not serve. That
-  // last pair is load-bearing rather than decorative — ADR-0008 leaves this
-  // address as the only way out for a person the Challenge cannot serve, and
-  // its revisit condition is one of them reaching us through it.
-  email: "contact@mikepeerawit.com",
+  // The one address the site gives out, kept as its two halves and never
+  // written out whole in source. A scraper reads the served HTML, so the full
+  // address must never reach it: the Contact section's client component joins
+  // these in the browser, after hydration, with `contactAddress` below. Any
+  // server-rendered surface that interpolated the joined string — a `mailto:`
+  // link, structured data, a prop handed to a client component — would put it
+  // straight back into the static HTML or the RSC payload. See ADR-0011.
+  email: { user: "contact", domain: "mikepeerawit.com" },
+
+  // Profiles that are demonstrably this person's, listed in the Contact section
+  // and in the structured data's `sameAs`. Verified rather than complete: the
+  // GitHub account is the one this repository lives under, and the LinkedIn
+  // profile is the one Mike's own CV (`public/`) links to.
+  profiles: [
+    { label: "GitHub", url: "https://github.com/mikepeerawit" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/peerawit-chari/" },
+  ],
+
+  // The CV, served from `public/`. No longer a headline action — the site is
+  // not a job application — but kept available from Experience and the footer.
+  cv: "/Peerawit_Chariyawongsiri___CV2025.pdf",
 
   // The portrait, served from `public/`. Named here because three surfaces
   // want it — the hero, the social card, and the structured data — and only
@@ -76,18 +92,28 @@ export const personSchema = {
     addressLocality: siteIdentity.city,
     addressCountry: siteIdentity.countryCode,
   },
-  // Already a plain `mailto:` in the page's markup, so publishing it here
-  // exposes nothing a scraper could not already read — it only makes the same
-  // address machine-readable as the person's rather than as loose text.
-  email: siteIdentity.email,
-  // Only profiles that are demonstrably this person's. `sameAs` is how a
-  // crawler links the site to an identity it already knows, and a wrong entry
-  // links it to someone else — so this list stays short and verified rather
-  // than complete.
-  sameAs: ["https://github.com/mikepeerawit"],
+  description: siteIdentity.description,
+  // No `email`. Structured data is served in every page's HTML, and the
+  // contact address is deliberately kept out of served HTML (ADR-0011) — a
+  // crawler that wants to reach Mike follows `url` to the Contact section.
+  //
+  // `sameAs` is how a crawler links the site to an identity it already knows,
+  // and a wrong entry links it to someone else — so it is the short, verified
+  // `profiles` list above rather than everything that might be his.
+  sameAs: siteIdentity.profiles.map((profile) => profile.url),
 } as const;
 
-// What the blog calls itself: the index page's title and description, and the
-// RSS feed's channel. One copy, so a feed reader and the page agree.
+// The contact address, joined from its halves. Call it only from browser code
+// after hydration (an effect or an event handler) — calling it during a render
+// that runs on the server puts the whole address into the served HTML, which
+// is the one thing the split exists to prevent.
+export function contactAddress(): string {
+  return [siteIdentity.email.user, siteIdentity.email.domain].join("@");
+}
+
+// What the blog calls itself: the index page's title, the intro under its
+// heading, its metadata description, and the RSS feed's channel. One copy, so
+// the page, a search result and a feed reader cannot drift apart.
 export const blogTitle = `Blog — ${siteIdentity.name}`;
-export const blogDescription = `Notes by ${siteIdentity.name} on things learned while working, and other things worth writing down.`;
+export const blogDescription =
+  "Notes on building things, running a business, travel and small personal experiments — whatever seemed worth writing down.";

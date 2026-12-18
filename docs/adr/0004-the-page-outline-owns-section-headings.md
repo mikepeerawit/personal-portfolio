@@ -1,7 +1,9 @@
 # ADR-0004: The Page Outline owns section headings
 
 - **Status:** Accepted; the Section Heading component decision below is
-  superseded by [ADR-0006](0006-one-component-owns-a-sections-frame.md)
+  superseded by [ADR-0006](0006-one-component-owns-a-sections-frame.md); more
+  headings now diverge from their label, per
+  [ADR-0012](0012-a-personal-site-not-a-job-application.md)
 - **Date:** 2026-08-10
 - **Supersedes:** the "heading is a prop, not an outline field" decision in
   [ADR-0003](0003-one-timeline-section-for-experience-and-education.md)

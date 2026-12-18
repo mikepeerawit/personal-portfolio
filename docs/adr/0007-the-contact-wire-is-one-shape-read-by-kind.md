@@ -1,6 +1,8 @@
 # ADR-0007: The contact wire is one shape, read by kind
 
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-0011](0011-contact-is-an-address-assembled-in-the-browser.md)
+  on 2026-12-18. The contact form, and every module this ADR names for it,
+  have been removed; kept for the reasoning.
 - **Date:** 2026-08-20
 - **Extends:** [ADR-0001](0001-contact-message-intake-is-one-module.md). Its
   decision — one Contact Message module behind an injected send seam — is

@@ -2,27 +2,22 @@ import { Project } from "../types";
 
 export const projects: Project[] = [
   {
-    title: "Weather App",
+    title: "mikepeerawit.com & personal blog",
     description:
-      "A responsive weather dashboard that displays current weather data and forecasts using OpenWeatherMap API. Built to practice API integration, state management, and clean UI design.",
-    tags: ["React", "Tailwind", "OpenWeatherMap"],
-    githubUrl: "https://github.com/mikepeerawit/weather-app",
-    year: "2024",
+      "This site: a personal home and a blog. Posts are Markdown files in the repository, with an RSS feed and a share card generated for every post.",
+    tags: ["Next.js", "TypeScript", "Markdown", "RSS"],
+    links: [{ label: "Read the blog", href: "/blog" }],
   },
   {
-    title: "Todo CLI",
+    title: "Always-on Mac Studio AI agent machine",
     description:
-      "A simple command-line tool for managing a to-do list. Supports adding, listing, completing, and removing tasks with persistent storage using JSON files.",
-    tags: ["Node.js", "CLI", "JavaScript"],
-    githubUrl: "https://github.com/mikepeerawit/todo-cli",
-    year: "2024",
-  },
-  {
-    title: "CLI Web Scraper",
-    description:
-      "A command-line web scraper that extracts and parses content from web pages. Built to automate data collection using HTTP requests and HTML parsing in Node.js.",
-    tags: ["Node.js", "CLI", "Cheerio"],
-    githubUrl: "https://github.com/mikepeerawit/my-cli-scraper",
-    year: "2024",
+      "A headless Mac Studio that runs AI agents around the clock, so my laptop can stay a personal computer.",
+    tags: ["AI agents", "macOS", "Remote desktop"],
+    links: [
+      {
+        label: "Read the write-up",
+        href: "/blog/mac-studio-always-on-ai-agent-machine",
+      },
+    ],
   },
 ];
