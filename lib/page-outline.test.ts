@@ -4,6 +4,7 @@ import { pageOutline, section } from "./page-outline";
 describe("pageOutline", () => {
   it("lists the sections in the order they appear on the page", () => {
     expect(pageOutline.map((entry) => entry.id)).toEqual([
+      "writing",
       "about",
       "experience",
       "projects",
@@ -36,20 +37,27 @@ describe("pageOutline", () => {
     );
 
     expect(headings).toEqual({
+      writing: "Recent Writing",
       about: "About",
       experience: "Work Experience",
-      projects: "Projects",
+      projects: "What I'm Building",
       education: "Education",
       contact: "Contact",
     });
   });
 
-  it("falls back to the nav label everywhere but the one section that overrides it", () => {
+  it("falls back to the nav label everywhere but the sections that override it", () => {
     const overriding = pageOutline
       .filter((entry) => entry.heading !== entry.label)
       .map((entry) => entry.id);
 
-    expect(overriding).toEqual(["experience"]);
+    expect(overriding).toEqual(["writing", "experience", "projects"]);
+  });
+
+  it("leaves only Recent Writing out of the nav", () => {
+    expect(
+      pageOutline.filter((entry) => !entry.inNav).map((entry) => entry.id),
+    ).toEqual(["writing"]);
   });
 
   it("heads Work Experience with more than the nav calls it", () => {

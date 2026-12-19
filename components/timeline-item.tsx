@@ -10,9 +10,10 @@ const TimelineItem = ({
   tags,
   url,
 }: TimelineItemType) => {
+  const heading = subtitle ? `${title} – ${subtitle}` : title;
   return (
     <div className="mb-12 last:mb-0">
-      <div className="mb-1 text-muted-foreground">{date}</div>
+      {date && <div className="mb-1 text-muted-foreground">{date}</div>}
       {url ? (
         <a
           href={url}
@@ -21,14 +22,12 @@ const TimelineItem = ({
           className="inline-flex items-center gap-1 group"
         >
           <h3 className="text-lg font-medium group-hover:text-foreground transition-colors">
-            {title} – {subtitle}
+            {heading}
           </h3>
           <ExternalLink className="h-3.5 w-3.5 text-muted-foreground group-hover:text-foreground transition-colors" />
         </a>
       ) : (
-        <h3 className="text-lg font-medium">
-          {title} – {subtitle}
-        </h3>
+        <h3 className="text-lg font-medium">{heading}</h3>
       )}
       <p className="mt-2 text-muted-foreground">{description}</p>
       {tags && tags.length > 0 && (

@@ -37,6 +37,7 @@ The post body, in Markdown.
 | --- | --- | --- |
 | `title` | Yes | Text. Quote it if it contains a colon. |
 | `date` | Yes | `YYYY-MM-DD`. The index sorts by it, newest first. |
+| `order` | No | A whole number. Only for two posts on the same `date`: the higher one is listed as newer. Without it, same-day posts fall back to reverse alphabetical order of their slugs — stable, but arbitrary. |
 | `summary` | Yes | Text, about 1–2 sentences (aim for under ~155 characters). |
 | `tags` | No | A list of text, e.g. `[nextjs, testing]`. |
 | `draft` | Yes | `true` or `false` — a real boolean, not `"true"` in quotes. |

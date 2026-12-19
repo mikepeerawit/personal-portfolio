@@ -1,8 +1,8 @@
 # ADR-0008: Bot submissions are refused at the form, not sorted afterwards
 
-- **Status:** Accepted; supersedes
-  [ADR-0005](0005-contact-form-spam-is-classified-not-throttled.md), which is
-  reverted in full by the same change
+- **Status:** Superseded by [ADR-0011](0011-contact-is-an-address-assembled-in-the-browser.md)
+  on 2026-12-18. The contact form, and every module this ADR names for it,
+  have been removed; kept for the reasoning.
 - **Date:** 2026-08-21
 - **Depends on:** a Cloudflare Turnstile site and secret key, recorded in
   [Operating the contact pipeline](../operations/contact-pipeline.md)

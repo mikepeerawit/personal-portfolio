@@ -20,6 +20,9 @@
     @apply border-[hsl(var(--border))];
   }
 
+  /* On the root too, so a page shorter than the window is black to the
+     bottom rather than showing the canvas below the footer. */
+  html,
   body {
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));

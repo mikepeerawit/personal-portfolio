@@ -6,7 +6,14 @@ import { formatReadingTime, type PostSummary } from "@/lib/post";
 // post page both show them. The Draft marker only ever renders where drafts
 // are visible at all — a preview deployment or the dev server — so a reviewer
 // can tell at a glance which posts are not live yet.
-const PostMeta = ({ post }: { post: PostSummary }) => {
+const PostMeta = ({
+  post,
+  showTags = true,
+}: {
+  post: PostSummary;
+  // The home page's Recent Writing leaves tags out to stay compact.
+  showTags?: boolean;
+}) => {
   return (
     <div className="flex flex-wrap items-center gap-1.5 text-muted-foreground">
       <time dateTime={post.date}>{formatPostDate(post.date)}</time>
@@ -20,7 +27,8 @@ const PostMeta = ({ post }: { post: PostSummary }) => {
           Draft — not published
         </Badge>
       )}
-      {post.tags.map((tag) => (
+      {showTags &&
+        post.tags.map((tag) => (
         <Badge
           key={tag}
           variant="outline"
@@ -28,7 +36,7 @@ const PostMeta = ({ post }: { post: PostSummary }) => {
         >
           {tag}
         </Badge>
-      ))}
+        ))}
     </div>
   );
 };

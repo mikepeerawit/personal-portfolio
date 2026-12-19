@@ -1,17 +1,8 @@
+import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
-import { ExternalLink, Github } from "lucide-react";
 import { Project } from "@/data/types";
 
-type ProjectCardProps = Project;
-
-const ProjectCard = ({
-  title,
-  description,
-  tags,
-  githubUrl,
-  liveUrl,
-  year,
-}: ProjectCardProps) => {
+const ProjectCard = ({ title, description, tags, links, year }: Project) => {
   return (
     <div className="mb-12 last:mb-0">
       <div className="flex flex-wrap items-baseline justify-between mb-1 gap-2">
@@ -30,30 +21,19 @@ const ProjectCard = ({
           </Badge>
         ))}
       </div>
-      <div className="flex gap-4 mt-3">
-        {githubUrl && (
-          <a
-            href={githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1 group"
-          >
-            <Github className="h-4 w-4" />
-            <span className="text-sm group-hover:underline">GitHub</span>
-          </a>
-        )}
-        {liveUrl && (
-          <a
-            href={liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1 group"
-          >
-            <ExternalLink className="h-4 w-4" />
-            <span className="text-sm group-hover:underline">Live Demo</span>
-          </a>
-        )}
-      </div>
+      {links && links.length > 0 && (
+        <div className="flex gap-4 mt-3">
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="text-sm text-muted-foreground hover:text-foreground hover:underline underline-offset-4 transition-colors"
+            >
+              {link.label} →
+            </Link>
+          ))}
+        </div>
+      )}
     </div>
   );
 };

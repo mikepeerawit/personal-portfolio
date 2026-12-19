@@ -1,7 +1,11 @@
 # ADR-0009: The site's identity is one module, and the site describes itself with it
 
 - **Status:** Accepted; the one-URL sitemap decision is amended by
-  [ADR-0010](0010-blog-posts-are-markdown-files-and-drafts-are-decided-at-build.md)
+  [ADR-0010](0010-blog-posts-are-markdown-files-and-drafts-are-decided-at-build.md);
+  the role, `sameAs` and the contact address's surfaces are amended by
+  [ADR-0011](0011-contact-is-an-address-assembled-in-the-browser.md) and
+  [ADR-0012](0012-a-personal-site-not-a-job-application.md) — the address is
+  no longer in the `Person` data or any served HTML
 - **Date:** 2026-08-24
 
 ## Context

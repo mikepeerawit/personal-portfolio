@@ -2,27 +2,22 @@ import { Project } from "../types";
 
 export const projects: Project[] = [
   {
-    title: "Weather App",
+    title: "This site and blog",
     description:
-      "A responsive weather dashboard that displays current weather data and forecasts using OpenWeatherMap API. Built to practice API integration, state management, and clean UI design.",
-    tags: ["React", "Tailwind", "OpenWeatherMap"],
-    githubUrl: "https://github.com/mikepeerawit/weather-app",
-    year: "2024",
+      "The site you're on. Posts are plain Markdown files in the repo, and there's an RSS feed if you want one.",
+    tags: ["Next.js", "TypeScript", "Markdown"],
+    links: [{ label: "Read the blog", href: "/blog" }],
   },
   {
-    title: "Todo CLI",
+    title: "Mac Studio home server",
     description:
-      "A simple command-line tool for managing a to-do list. Supports adding, listing, completing, and removing tasks with persistent storage using JSON files.",
-    tags: ["Node.js", "CLI", "JavaScript"],
-    githubUrl: "https://github.com/mikepeerawit/todo-cli",
-    year: "2024",
-  },
-  {
-    title: "CLI Web Scraper",
-    description:
-      "A command-line web scraper that extracts and parses content from web pages. Built to automate data collection using HTTP requests and HTML parsing in Node.js.",
-    tags: ["Node.js", "CLI", "Cheerio"],
-    githubUrl: "https://github.com/mikepeerawit/my-cli-scraper",
-    year: "2024",
+      "A Mac Studio at home with no screen attached. It runs my scripts and automations, so my laptop stays free for everything else.",
+    tags: ["macOS", "Home server", "Remote desktop"],
+    links: [
+      {
+        label: "How I set it up",
+        href: "/blog/mac-studio-always-on-ai-agent-machine",
+      },
+    ],
   },
 ];

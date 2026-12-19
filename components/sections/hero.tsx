@@ -1,7 +1,9 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Mail, Download } from "lucide-react";
 import AnimatedSection from "@/components/animated-section";
+import { section } from "@/lib/page-outline";
 import { siteIdentity } from "@/lib/site-identity";
 
 const Hero = () => {
@@ -28,17 +30,21 @@ const Hero = () => {
           </p>
         </div>
       </div>
-      <div className="flex gap-4">
+      <p className="text-muted-foreground">
+        Hi, I&apos;m Mike. I used to write software, and now I mostly run
+        businesses here in Thailand. I still code my own projects, and I write
+        on my blog about work, travel and whatever I&apos;m into at the time.
+      </p>
+      <div className="flex flex-wrap gap-3">
         <Button
-          variant="outline"
           size="sm"
-          className="rounded-md px-4 transition-all border-foreground/20 text-foreground/80 hover:text-foreground hover:border-foreground/50"
+          className="rounded-md px-4 bg-foreground text-background hover:bg-foreground/85"
           asChild
         >
-          <a href={`mailto:${siteIdentity.email}`}>
-            <Mail className="mr-2 h-4 w-4" />
-            Contact me
-          </a>
+          <Link href="/blog">
+            Read the blog
+            <ArrowRight aria-hidden="true" />
+          </Link>
         </Button>
         <Button
           variant="outline"
@@ -46,10 +52,7 @@ const Hero = () => {
           className="rounded-md px-4 transition-all border-foreground/20 text-foreground/80 hover:text-foreground hover:border-foreground/50"
           asChild
         >
-          <a href="/Peerawit_Chariyawongsiri___CV2025.pdf" download>
-            <Download className="mr-2 h-4 w-4" />
-            Download CV
-          </a>
+          <a href={section.contact.href}>Get in touch</a>
         </Button>
       </div>
     </AnimatedSection>

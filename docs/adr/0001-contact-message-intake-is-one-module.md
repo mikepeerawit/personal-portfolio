@@ -1,7 +1,8 @@
 # ADR-0001: Contact Message intake is one module behind an injected send seam
 
-- **Status:** Accepted; the rate limiting revisit below is answered by
-  [ADR-0005](0005-contact-form-spam-is-classified-not-throttled.md)
+- **Status:** Superseded by [ADR-0011](0011-contact-is-an-address-assembled-in-the-browser.md)
+  on 2026-12-18. The contact form, and every module this ADR names for it,
+  have been removed; kept for the reasoning.
 - **Date:** 2026-08-10
 
 ## Context
