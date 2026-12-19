@@ -15,12 +15,12 @@ const country = "Thailand";
 export const siteIdentity = {
   name: "Peerawit Chariyawongsiri",
 
-  // What the hero calls the role, so this is what every other surface calls it
-  // too. Deliberately not a job title: the site is a personal one — for people
-  // who want to follow along and for opportunities that find their way here —
-  // rather than a job application, so it says what Mike does, not what he is
-  // hired as. Sentence case, because it reads as a phrase under the name.
-  role: "Builder, operator and writer",
+  // The line under the name in the hero and the social card. Deliberately not
+  // a job title: the site is a personal one, not a job application, so it says
+  // in plain words what Mike does. Sentence case, because it reads as a phrase
+  // under the name. Not in the browser title or the structured data — see
+  // `siteTitle` and `personSchema` below.
+  role: "Runs businesses in Thailand, writes a blog",
 
   city,
   country,
@@ -41,7 +41,7 @@ export const siteIdentity = {
   // the title already carries. Kept under ~155 characters, past which Google
   // truncates it mid-word.
   description:
-    "Builder, operator and writer in Bangkok, Thailand. Running a trading business, building side projects, and writing about what I learn along the way.",
+    "Mike's personal site and blog. I run businesses in Bangkok, Thailand, and write about work, travel and training.",
 
   // The one address the site gives out, kept as its two halves and never
   // written out whole in source. A scraper reads the served HTML, so the full
@@ -71,10 +71,10 @@ export const siteIdentity = {
   portrait: "/profile-pic.jpeg",
 } as const;
 
-// What the browser tab and a search result headline show. Both halves matter:
-// the name is what someone searches, the role is what tells them they found
-// the right person.
-export const siteTitle = `${siteIdentity.name} — ${siteIdentity.role}`;
+// What the browser tab and a search result headline show: just the name. The
+// role is a plain sentence rather than a title, and "Name — sentence" reads
+// like a slogan; the description under the headline says the rest.
+export const siteTitle = siteIdentity.name;
 
 // Structured data, so a crawler reads the page as a person rather than as
 // words that happen to include a name. Derived from the identity above for the
@@ -84,7 +84,8 @@ export const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: siteIdentity.name,
-  jobTitle: siteIdentity.role,
+  // No `jobTitle`: the role is a plain sentence, not a title Mike holds, and
+  // the site does not invent one.
   url: siteIdentity.url,
   image: `${siteIdentity.url}${siteIdentity.portrait}`,
   address: {
@@ -116,4 +117,4 @@ export function contactAddress(): string {
 // the page, a search result and a feed reader cannot drift apart.
 export const blogTitle = `Blog — ${siteIdentity.name}`;
 export const blogDescription =
-  "Notes on building things, running a business, travel and small personal experiments — whatever seemed worth writing down.";
+  "Notes on work, travel, training and the odd side project.";

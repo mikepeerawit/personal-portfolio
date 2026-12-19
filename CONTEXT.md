@@ -40,8 +40,8 @@ social cards, `robots.txt`, `sitemap.xml`, the `Person` structured data, the
 Contact section and the footer. The role is written once and the site cannot
 disagree with itself about it.
 
-The **role** is "Builder, operator and writer" — a description of what Mike
-does, deliberately not a job title: the site is a personal one, not a job
+The **role** is "Runs businesses in Thailand, writes a blog" — a plain
+description of what Mike does, deliberately not a job title: the site is a personal one, not a job
 application. The blog's title and description live here too, so the index
 page, its metadata and the RSS feed agree.
 

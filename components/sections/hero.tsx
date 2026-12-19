@@ -31,9 +31,9 @@ const Hero = () => {
         </div>
       </div>
       <p className="text-muted-foreground">
-        Hi, I&apos;m Mike. I run a trading business in Thailand, build things
-        on the side, and write about what I learn along the way — from work,
-        from travel, and from small experiments on myself.
+        Hi, I&apos;m Mike. I used to write software, and now I mostly run
+        businesses here in Thailand. I still code my own projects, and I write
+        on my blog about work, travel and whatever I&apos;m into at the time.
       </p>
       <div className="flex flex-wrap gap-3">
         <Button

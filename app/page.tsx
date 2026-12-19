@@ -26,7 +26,7 @@ export default function Home() {
               section={section.experience}
               groups={[
                 { items: businesses },
-                { label: "Engineering background", items: experiences },
+                { label: "Before that: software", items: experiences },
               ]}
             >
               <a

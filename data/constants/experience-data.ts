@@ -7,12 +7,12 @@ export const businesses: TimelineItem[] = [
     title: "Taihue International Medical Co., Ltd.",
     subtitle: "Industrial & medical trading",
     description:
-      "An industrial and medical supplies trading business in Thailand. I run day-to-day operations, procurement, and client accounts.",
+      "We supply industrial and medical products in Thailand. I run operations, procurement and client accounts.",
   },
   {
     title: "SET Industries",
     subtitle: "Family business",
-    description: "A family industrial business in Thailand.",
+    description: "Our family's industrial business in Thailand.",
   },
 ];
 

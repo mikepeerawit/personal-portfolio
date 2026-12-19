@@ -7,8 +7,8 @@ const Contact = () => {
   return (
     <PageSection section={section.contact}>
       <p className="text-muted-foreground mb-6">
-        Want to say hello, compare notes, or talk about working together?
-        Email is the best way to reach me.
+        If you want to say hi or talk about work, email is the best way to
+        reach me.
       </p>
       <ContactEmail />
       <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">

@@ -16,11 +16,11 @@ const RecentWriting = () => {
     <PageSection section={section.writing}>
       {posts.length === 0 ? (
         <p className="text-muted-foreground">
-          The first post is on its way. In the meantime, the{" "}
+          No posts yet. They&apos;ll show up on the{" "}
           <Link href="/blog" className="underline underline-offset-4 hover:text-foreground">
             blog
-          </Link>{" "}
-          is where it will appear.
+          </Link>
+          .
         </p>
       ) : (
         <ul className="space-y-8">

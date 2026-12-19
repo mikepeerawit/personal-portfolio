@@ -2,20 +2,20 @@ import { Project } from "../types";
 
 export const projects: Project[] = [
   {
-    title: "mikepeerawit.com & personal blog",
+    title: "This site and blog",
     description:
-      "This site: a personal home and a blog. Posts are Markdown files in the repository, with an RSS feed and a share card generated for every post.",
-    tags: ["Next.js", "TypeScript", "Markdown", "RSS"],
+      "The site you're on. Posts are plain Markdown files in the repo, and there's an RSS feed if you want one.",
+    tags: ["Next.js", "TypeScript", "Markdown"],
     links: [{ label: "Read the blog", href: "/blog" }],
   },
   {
-    title: "Always-on Mac Studio AI agent machine",
+    title: "Mac Studio home server",
     description:
-      "A headless Mac Studio that runs AI agents around the clock, so my laptop can stay a personal computer.",
-    tags: ["AI agents", "macOS", "Remote desktop"],
+      "A Mac Studio at home with no screen attached. It runs my scripts and automations, so my laptop stays free for everything else.",
+    tags: ["macOS", "Home server", "Remote desktop"],
     links: [
       {
-        label: "Read the write-up",
+        label: "How I set it up",
         href: "/blog/mac-studio-always-on-ai-agent-machine",
       },
     ],

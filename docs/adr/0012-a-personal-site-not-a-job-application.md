@@ -19,10 +19,11 @@ follow him and for opportunities that find him — not a job application.
 
 ## Decision
 
-- **Identity (amends ADR-0009).** `siteIdentity.role` is "Builder, operator
-  and writer" — a description, not a job title Mike has not claimed. The
-  description, title, Open Graph, Twitter and `Person` data follow from it as
-  before. `profiles` (GitHub, and the LinkedIn profile Mike's own CV links to)
+- **Identity (amends ADR-0009).** `siteIdentity.role` is "Runs businesses
+  in Thailand, writes a blog" — a plain description, not a job title Mike has
+  not claimed. Because it is a sentence rather than a title, the browser title
+  is the name alone and the `Person` data carries no `jobTitle`; the hero and
+  the social card still show it under the name. `profiles` (GitHub, and the LinkedIn profile Mike's own CV links to)
   feeds both the Contact section and `sameAs`. The CV path lives in the
   identity module too. The blog's intro, metadata description and RSS channel
   description are one string, `blogDescription`.

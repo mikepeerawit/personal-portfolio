@@ -3,8 +3,7 @@ import { section } from "@/lib/page-outline";
 
 const nowItems = [
   "Running and strength training",
-  "Traveling light",
-  "Running small personal experiments — and writing up what happens",
+  "Traveling",
 ];
 
 const About = () => {
@@ -12,14 +11,14 @@ const About = () => {
     <PageSection section={section.about}>
       <div className="space-y-4 text-muted-foreground">
         <p>
-          I trained as an engineer and started out writing software. These
-          days most of my time goes into running businesses in Thailand —
-          operations, procurement, and looking after clients — and I still
-          build things whenever there&apos;s a problem worth automating.
+          I studied engineering and started out writing software. Now most of
+          my day goes into running businesses in Thailand: operations,
+          procurement and looking after clients. I still write code, mostly
+          for my own projects.
         </p>
         <p>
-          This site is where I keep track of all of it: what I&apos;m working
-          on, what I&apos;m building, and the things I learn along the way.
+          This site has my work history, a few things I&apos;ve built, and a
+          blog I write on.
         </p>
       </div>
       <h3 className="mt-8 mb-3 text-lg font-medium">What I&apos;m into now</h3>
